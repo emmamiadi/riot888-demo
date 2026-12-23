@@ -1,0 +1,9 @@
+CREATE TABLE IF NOT EXISTS orders (
+  reference TEXT PRIMARY KEY,
+  amount INTEGER NOT NULL,
+  currency TEXT NOT NULL,
+  items TEXT NOT NULL,
+  customer TEXT NOT NULL,
+  status TEXT NOT NULL DEFAULT 'pending',
+  created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
