@@ -4,8 +4,6 @@ import { products } from './data/products.js';
 import { WishlistProvider } from './wishlist.jsx';
 import logo from './assets/logo.webp';
 import Bag from './components/Bag.jsx';
-import Cursor from './components/Cursor.jsx';
-import SideThorns from './components/SideThorns.jsx';
 import JoinForm from './components/JoinForm.jsx';
 import FootLogo from './components/FootLogo.jsx';
 import Star from './components/Star.jsx';
@@ -136,8 +134,6 @@ export default function App() {
           <linearGradient id="chromeFill" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#f4f4f7" /><stop offset=".4" stopColor="#8d8e98" /><stop offset=".62" stopColor="#2b2b32" /><stop offset=".8" stopColor="#d7d8de" /><stop offset="1" stopColor="#6c6d77" /></linearGradient>
         </defs>
       </svg>
-      <SideThorns />
-      <Cursor />
     </WishlistProvider>
   );
 }

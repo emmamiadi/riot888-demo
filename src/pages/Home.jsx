@@ -4,7 +4,6 @@ import Chrome3D from '../components/Chrome3D.jsx';
 import Headline from '../components/Headline.jsx';
 import BundleCarousel from '../components/BundleCarousel.jsx';
 import SectionTitle from '../components/SectionTitle.jsx';
-import Sculpture from '../components/Sculpture.jsx';
 import JoinForm from '../components/JoinForm.jsx';
 import ProductCard from '../components/ProductCard.jsx';
 import posters from '../assets/posters.jpg';
@@ -35,7 +34,6 @@ function Hero() {
   const [visible, setVisible] = useState(true);
   const box = useRef(null);
   const start = useRef(null);
-  const crown = has('crown');
   const go = (d) => setS((c) => ({ i: (c.i + d + SLIDES.length) % SLIDES.length, prev: c.i }));
   useEffect(() => {
     const seen = new IntersectionObserver(([e]) => setVisible(e.isIntersecting));
@@ -52,32 +50,10 @@ function Hero() {
     const t = setTimeout(() => setS((c) => ({ ...c, prev: -1 })), 1100);
     return () => clearTimeout(t);
   }, [s.prev]);
-  // Thorn crown: the next slide is revealed behind a jagged edge of spikes sweeping in from the left.
-  useEffect(() => {
-    if (!crown || s.prev < 0) return;
-    const hero = box.current, next = hero.querySelector('.slide.on'), edge = hero.querySelector('.crown-edge');
-    if (!next || !edge || !next.animate) return;
-    const W = hero.clientWidth, H = hero.clientHeight, N = Math.max(4, Math.round(H / 88)), h = H / N, T = Math.round(h * 1.45);
-    const poly = (X) => {
-      const pts = ['0px 0px', X + 'px 0px'];
-      for (let k = 0; k < N; k++) pts.push(X + T + 'px ' + (k + 0.5) * h + 'px', X + 'px ' + (k + 1) * h + 'px');
-      pts.push('0px ' + H + 'px');
-      return 'polygon(' + pts.join(',') + ')';
-    };
-    const timing = { duration: 950, easing: 'cubic-bezier(.7,0,.2,1)', fill: 'both' };
-    let d = 'M0 0';
-    for (let k = 0; k < N; k++) d += 'L' + T + ' ' + (k + 0.5) * h + 'L0 ' + (k + 1) * h;
-    edge.setAttribute('width', T + 6); edge.setAttribute('height', H); edge.setAttribute('viewBox', '-3 0 ' + (T + 6) + ' ' + H);
-    edge.querySelectorAll('path').forEach((p) => p.setAttribute('d', d));
-    edge.style.display = 'block';
-    const a1 = next.animate([{ clipPath: poly(-T) }, { clipPath: poly(W + T) }], timing);
-    const a2 = edge.animate([{ transform: 'translateX(' + -T + 'px)' }, { transform: 'translateX(' + (W + T) + 'px)' }], timing);
-    a1.onfinish = () => a1.cancel();
-    a2.onfinish = () => { a2.cancel(); edge.style.display = 'none'; };
-    return () => { a1.cancel(); a2.cancel(); edge.style.display = 'none'; };
+  return () => { a1.cancel(); a2.cancel(); edge.style.display = 'none'; };
   }, [s.i]);
   return (
-    <section className={'hero' + (video ? ' has-video' : '')} data-mode={crown ? 'crown' : 'fade'} ref={box} aria-roledescription="carousel" aria-label="Featured"
+    <section className={'hero' + (video ? ' has-video' : '')} ref={box} aria-roledescription="carousel" aria-label="Featured"
       onPointerDown={(e) => { start.current = e.clientX; }}
       onPointerUp={(e) => { if (start.current !== null && Math.abs(e.clientX - start.current) > 60) go(e.clientX < start.current ? 1 : -1); start.current = null; }}>
       <HeroVideo onReady={setVideo} />
@@ -99,10 +75,6 @@ function Hero() {
         <button className="harrow prev" aria-label="Previous slide" onClick={() => go(-1)}><Arrow dir={-1} /></button>
         <button className="harrow next" aria-label="Next slide" onClick={() => go(1)}><Arrow dir={1} /></button>
       </>}
-      <svg className="crown-edge" aria-hidden="true" focusable="false">
-        <path fill="none" stroke="#050405" strokeWidth="5" strokeLinejoin="miter" />
-        <path fill="none" stroke="url(#chromeStroke)" strokeWidth="2.2" strokeLinejoin="miter" />
-      </svg>
     </section>
   );
 }
@@ -110,7 +82,6 @@ function Hero() {
 function Newsletter() {
   return (
     <section className="band center">
-      {has('sculpt') && <Sculpture />}
       <Headline text="Join the riot" metal />
       <p data-reveal>Hear about new drops first.</p>
       <div data-reveal><JoinForm id="join-home" /></div>

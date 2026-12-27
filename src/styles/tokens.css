@@ -52,16 +52,6 @@ section{padding:40px 16px;max-width:1240px;margin:auto}section>*+*{margin-top:16
  .top nav a[aria-current=page]::after{content:"";position:absolute;left:0;right:0;bottom:11px;height:2px;background:#d6233f}
 }
 
-/* chrome thorn clusters in the page margins (desktop only, never over the content column) */
-.thorns{display:block;overflow:visible}
-.sidethorns{display:none;position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0;opacity:.48;--w:clamp(260px,calc((100vw - 1240px)/2 + 120px),360px)}
-.sidethorns .sl,.sidethorns .sr{position:absolute;top:50%;width:var(--w);aspect-ratio:300/560;translate:0 calc(-50% + var(--py,0px));filter:drop-shadow(0 4px 10px #000c)}
-.sidethorns .sl{left:calc((100vw - 1240px)/2 + 24px - var(--w))}
-.sidethorns .sr{right:calc((100vw - 1240px)/2 + 24px - var(--w));scale:-1 1}
-.sidethorns .thorns{position:absolute;inset:0;width:100%;height:100%}
-.thorns.in{animation:thornin 1.1s cubic-bezier(.2,.7,.2,1) both}.thorns.out{animation:thornout 1s ease both}
-@keyframes thornin{from{opacity:0;translate:-30px 0}}@keyframes thornout{to{opacity:0;translate:-30px 0}}
-@media (min-width:1300px){.sidethorns{display:block}}
 
 /* hero slider */
 .hero{position:relative;overflow:hidden;max-width:none;padding:0;margin:0;height:min(520px,max(400px,29vw));background:#0a0405;border-bottom:1px solid #4a0c1c}
@@ -252,12 +242,6 @@ html[data-fx=full] .hero-title,html[data-fx=full] .banner-title{animation:glitch
 html[data-fx=full] [data-speed]{will-change:translate}
 html[data-fx]:not([data-fx=off]) .page{animation:pagein .5s cubic-bezier(.2,.7,.2,1) both}
 @keyframes pagein{from{opacity:0;translate:0 12px}}
-html.chrome-cursor,html.chrome-cursor *{cursor:none!important}
-html.chrome-cursor input,html.chrome-cursor textarea,html.chrome-cursor select{cursor:auto!important}
-html.chrome-cursor.native,html.chrome-cursor.native *{cursor:auto!important}
-.cursor{position:fixed;left:0;top:0;width:28px;height:28px;margin:-14px 0 0 -14px;pointer-events:none;z-index:2147483647;opacity:0;transition:opacity .2s}
-.cursor svg{width:100%;height:100%;transition:transform .25s cubic-bezier(.2,.8,.2,1);filter:drop-shadow(0 0 3px #000a)}
-.cursor[data-state=hot] svg{transform:scale(1.7) rotate(45deg)}.native .cursor,.cursor[data-state=text]{opacity:0!important}
 .herovideo{background:#000}.herovideo video{opacity:0;z-index:0}.herovideo video.prev{opacity:1;z-index:1;transition:none}.herovideo video.on{opacity:1;z-index:2}
 .herovideo[data-t=wipe] video{opacity:1;clip-path:inset(0 0 0 100%);transition:clip-path 1s cubic-bezier(.7,0,.2,1)}
 .herovideo[data-t=wipe] video.on,.herovideo[data-t=wipe] video.prev{clip-path:inset(0)}
@@ -306,12 +290,6 @@ html[data-fx]:not([data-fx=off]) .zoom .photo{animation:photoin .5s cubic-bezier
 .empty{display:grid;justify-items:center;gap:14px;padding:30px 0;text-align:center}
 .drawer h2.metal{font-size:19px}
 
-/* thorn crown transition */
-.hero[data-mode=crown] .slide{transition:none}
-.hero[data-mode=crown] .slide.prev{opacity:1;visibility:visible;z-index:2}
-.hero[data-mode=crown] .slide.on{z-index:3}
-.crown-edge{display:none;position:absolute;top:0;left:0;z-index:6;pointer-events:none;overflow:visible;filter:drop-shadow(0 0 8px #ffffffaa)}
-
 /* bundles: carousel on home, list page */
 .bundles-home{display:grid;gap:24px;align-items:center}
 .bviewport{position:relative;overflow:hidden;touch-action:pan-y;border:1px solid var(--line)}
@@ -345,10 +323,6 @@ html[data-fx]:not([data-fx=off]) .zoom .photo{animation:photoin .5s cubic-bezier
 .cartbtn .badge .star{position:absolute;inset:0;width:100%;height:100%}
 .cartbtn .badge b{position:relative;font:700 11px/1 var(--sans);color:#fff;text-shadow:0 1px 2px #000}
 
-/* hero headline: "Rebellion." is the larger line */
-.hero-title span{width:max-content;max-width:100%;transform-origin:left center;white-space:nowrap}
-.hero-title span:first-child{font-size:.8em;transform:scaleX(1.425)}
-.hero-title span:last-child{font-size:1.14em;transform:scaleX(1)}
 
 /* footer logo: leans side to side with a moving shine across the chrome */
 .foot-logo{perspective:900px}
@@ -363,3 +337,16 @@ html[data-fx=mid] .logo3d.live::after,html[data-fx=full] .logo3d.live::after{opa
 
 /* Keep scrolling page content above fixed background chrome sculptures */
 .page{position:relative;z-index:1}
+
+/* responsive aligned hero headline */
+.hero-title{width:max-content;max-width:100%;align-items:flex-start}
+.hero-title span{display:block;width:max-content;max-width:100%;white-space:nowrap;transform-origin:left center}
+.hero-title span:first-child{font-size:.8em;transform:scaleX(1.35)}
+.hero-title span:last-child{font-size:1.14em;transform:none}
+@media(max-width:600px){
+  .hero-title{max-width:100%;font-size:clamp(24px,7.5vw,42px)}
+}
+
+@media(max-width:600px){
+  .hero .slide:first-child .slide-photo{object-position:65% 40%!important}
+}
