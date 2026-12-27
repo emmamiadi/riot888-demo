@@ -54,7 +54,7 @@ section{padding:40px 16px;max-width:1240px;margin:auto}section>*+*{margin-top:16
 
 /* chrome thorn clusters in the page margins (desktop only, never over the content column) */
 .thorns{display:block;overflow:visible}
-.sidethorns{display:none;position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:5;--w:clamp(260px,calc((100vw - 1240px)/2 + 120px),360px)}
+.sidethorns{display:none;position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0;opacity:.48;--w:clamp(260px,calc((100vw - 1240px)/2 + 120px),360px)}
 .sidethorns .sl,.sidethorns .sr{position:absolute;top:50%;width:var(--w);aspect-ratio:300/560;translate:0 calc(-50% + var(--py,0px));filter:drop-shadow(0 4px 10px #000c)}
 .sidethorns .sl{left:calc((100vw - 1240px)/2 + 24px - var(--w))}
 .sidethorns .sr{right:calc((100vw - 1240px)/2 + 24px - var(--w));scale:-1 1}
@@ -187,6 +187,7 @@ section{padding:40px 16px;max-width:1240px;margin:auto}section>*+*{margin-top:16
 .looknote{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:10px}
 .photo.focus{will-change:transform}
 @media (min-width:800px){.detail{grid-template-columns:1fr 1fr}}
+@media (min-width:800px){.detail .zoom .photo{height:min(68vh,680px);aspect-ratio:auto;object-fit:contain}}
 
 /* cart drawer, dialogs, checkout */
 dialog{background:var(--black);color:var(--white);border:0;max-width:none;max-height:none}dialog::backdrop{background:#000c}
@@ -315,7 +316,7 @@ html[data-fx]:not([data-fx=off]) .zoom .photo{animation:photoin .5s cubic-bezier
 .bundles-home{display:grid;gap:24px;align-items:center}
 .bviewport{position:relative;overflow:hidden;touch-action:pan-y;border:1px solid var(--line)}
 .btrack{display:flex;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
-.bslide{flex:0 0 100%;display:block}.bslide .photo{width:100%;aspect-ratio:4/5}
+.bslide{flex:0 0 100%;display:block}.bslide .photo{width:100%;aspect-ratio:5/4;object-fit:contain}
 .barrow{position:absolute;top:50%;margin-top:-26px;width:44px;height:52px;padding:0;font-size:32px;line-height:1;background:#050405b8;border-color:#ffffff30;z-index:2}
 .barrow.prev{left:8px}.barrow.next{right:8px}
 .bdots{display:flex;justify-content:center;gap:8px;margin-top:8px}
@@ -345,7 +346,9 @@ html[data-fx]:not([data-fx=off]) .zoom .photo{animation:photoin .5s cubic-bezier
 .cartbtn .badge b{position:relative;font:700 11px/1 var(--sans);color:#fff;text-shadow:0 1px 2px #000}
 
 /* hero headline: "Rebellion." is the larger line */
-.hero-title span:first-child{font-size:.8em}.hero-title span:last-child{font-size:1.14em}
+.hero-title span{width:max-content;max-width:100%;transform-origin:left center;white-space:nowrap}
+.hero-title span:first-child{font-size:.8em;transform:scaleX(1.425)}
+.hero-title span:last-child{font-size:1.14em;transform:scaleX(1)}
 
 /* footer logo: leans side to side with a moving shine across the chrome */
 .foot-logo{perspective:900px}
@@ -357,3 +360,6 @@ html[data-fx=mid] .logo3d.live::after,html[data-fx=full] .logo3d.live::after{opa
 @keyframes glint{from{background-position:130% 0}to{background-position:-30% 0}}
 
 .bundles-wrap{max-width:1240px;margin:auto;padding:40px 16px}.bundles-wrap>*+*{margin-top:26px}
+
+/* Keep scrolling page content above fixed background chrome sculptures */
+.page{position:relative;z-index:1}

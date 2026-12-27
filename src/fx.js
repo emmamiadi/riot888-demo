@@ -13,7 +13,7 @@ function detect() {
   if (forced in FLAGS) return forced;
   const fine = match('(hover: hover) and (pointer: fine)');
   const slow = /2g|3g/.test(nav.connection?.effectiveType || '');
-  const weak = (nav.deviceMemory && nav.deviceMemory <= 3) || (!fine && nav.hardwareConcurrency && nav.hardwareConcurrency <= 4) || slow;
+  const weak = !fine && ((nav.deviceMemory && nav.deviceMemory <= 3) || (nav.hardwareConcurrency && nav.hardwareConcurrency <= 4) || slow);
   if (weak) return 'lite';
   return fine ? 'full' : 'mid';
 }
