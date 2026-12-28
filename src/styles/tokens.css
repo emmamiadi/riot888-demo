@@ -338,14 +338,6 @@ html[data-fx=mid] .logo3d.live::after,html[data-fx=full] .logo3d.live::after{opa
 /* Keep scrolling page content above fixed background chrome sculptures */
 .page{position:relative;z-index:1}
 
-/* responsive aligned hero headline */
-.hero-title{width:max-content;max-width:100%;align-items:flex-start}
-.hero-title span{display:block;width:max-content;max-width:100%;white-space:nowrap;transform-origin:left center}
-.hero-title span:first-child{font-size:.8em;transform:scaleX(1.35)}
-.hero-title span:last-child{font-size:1.14em;transform:none}
-@media(max-width:600px){
-  .hero-title{max-width:100%;font-size:clamp(24px,7.5vw,42px)}
-}
 
 @media(max-width:600px){
   .hero .slide:first-child .slide-photo{object-position:65% 40%!important}
