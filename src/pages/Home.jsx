@@ -50,8 +50,6 @@ function Hero() {
     const t = setTimeout(() => setS((c) => ({ ...c, prev: -1 })), 1100);
     return () => clearTimeout(t);
   }, [s.prev]);
-  return () => { a1.cancel(); a2.cancel(); edge.style.display = 'none'; };
-  }, [s.i]);
   return (
     <section className={'hero' + (video ? ' has-video' : '')} ref={box} aria-roledescription="carousel" aria-label="Featured"
       onPointerDown={(e) => { start.current = e.clientX; }}
