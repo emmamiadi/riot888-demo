@@ -1,14 +1,12 @@
 import Dialog from './Dialog.jsx';
 import Photo from './Photo.jsx';
 import Star from './Star.jsx';
-import Thorns from './Thorns.jsx';
 import { formatKES } from '../data/products.js';
 import { MAX_QTY } from '../cart.js';
 
 export default function Bag({ open, onClose, cart, flash }) {
   return (
     <Dialog open={open} onClose={onClose} className="drawer" label="Shopping cart">
-      <Thorns variant="b" className="drawer-thorns" />
       <div className="row"><h2 className="metal">Your cart ({cart.count})</h2><button onClick={onClose}>Close</button></div>
       <div className="drule"><i className="rule" /><Star size={20} /><i className="rule" /></div>
       {cart.lines.length === 0 && (

@@ -9,7 +9,6 @@ import FootLogo from './components/FootLogo.jsx';
 import Star from './components/Star.jsx';
 import { ClawIcon, CartIcon, SearchIcon, AccountIcon } from './components/Icons.jsx';
 import Dialog from './components/Dialog.jsx';
-import Thorns from './components/Thorns.jsx';
 import Bundles from './pages/Bundles.jsx';
 import { initEffects } from './effects.js';
 import { has } from './fx.js';
@@ -118,7 +117,6 @@ export default function App() {
         </div>
       </footer>
       <Dialog open={menu} onClose={() => setMenu(false)} className="menupanel" label="Menu">
-        <Thorns variant="c" className="mp-thorns" />
         <div className="mp-head"><h2 className="metal">Menu</h2><button className="mp-close" aria-label="Close menu" onClick={() => setMenu(false)}><ClawIcon open /></button></div>
         <nav className="mp-nav" aria-label="Main menu">
           {NAV.map(([h, t, k]) => (
